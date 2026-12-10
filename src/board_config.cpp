@@ -21,6 +21,7 @@ const TRMNL_DEVICE device_list[] =
   "m5_papers3",   BB_PANEL_M5PAPERS3,   BB_PANEL_NONE,         0xff,  0xff,  0xff,  3,    0xff,   BATT_ADC,
   // PaperDIY: PaperS3 panel bus; button A (GPIO4) wakes; battery via the M5PM1 (GPIO3 is button B)
   "m5_paperdiy",  BB_PANEL_M5PAPERS3,   BB_PANEL_NONE,         0xff,  0xff,  4,     0xff, 0xff,   BATT_M5PM1,
+  "sensoria_s3",  BB_PANEL_V7_RAW,      BBEP_DISPLAY_ED052TC4, 39,    40,    0,     0xff, 0xff,   BATT_BQ27426,
   "sensoria_c5",  BB_PANEL_SENSORIA_C5, BB_PANEL_NONE,         7,     6,     0,     0xff, 0xff,   BATT_ADC,
   "lilygo_t5pro", BB_PANEL_EPDIY_V7,    BBEP_DISPLAY_ED047TC1, 39,    40,    0,     0xff, 0xff,   BATT_BQ27220,
   "reterminal_e1003", BB_PANEL_NONE,    BB_PANEL_NONE,         0xff,  0xff,  3,     1,    40,     BATT_ADC, // IT8951 init is in display_init()
@@ -52,6 +53,7 @@ const TRMNL_DEVICE device_list[] =
   "xiao_epaper_6clr", 7, 9,     44,  38,   10,  4,    0xff, 0xff, 5,     1,    6,       0xff,   BATT_ADC,  EPD_75_6CLR,
   "reterminal_e1001", 7, 9,     10,  12,   11,  13,   0xff, 0xff, 3,     1,    21,      0xff,   BATT_ADC,  EPD_75,
   "reterminal_e1002", 7, 9,     10,  12,   11,  13,   0xff, 0xff, 3,     1,    21,      12,     BATT_ADC,  EPD_75_6CLR,
+  "photo_painter", 10,   11,    9,   12,   8,   13,   47,   48,   4,     0xff, 0xff,    12,     BATT_AXP2101,  EPD_75_6CLR,
   "crowpanel42",   0,    0,     0,   0,    0,   0,    0xff, 0xff, 2,     0xff, 0xff,    0xff,   BATT_NONE, EPD_CROWPANEL, 
   "m5_paper_mono", 0,    0,     0,   0,    0,   0,    47,   48,   2,     0xff, 0xff,    0xff,   BATT_NONE, EPD_PAPER_MONO, 
   "m5_paper_color", 0,   0,     0,   0,    0,   0,    3,    2,    1,     0xff, 0xff,    0xff,   BATT_NONE, EPD_PAPER_COLOR, 
@@ -59,6 +61,7 @@ const TRMNL_DEVICE device_list[] =
   "trmnl_steam",   7,    8,     6,   10,   5,   4,    21,   20,   2,     3,    0xff,    0xff,   BATT_ADC,  EPD_583,
   "zectrix_note4", 12,   13,    11,  9,    10,  8,    0xff, 0xff, 0,     4,    0xff,    0xff,   BATT_ADC,  EPD_42C,
   "zectrix_note4c", 12,  13,    11,  9,    10,  8,    0xff, 0xff, 0,     4,    0xff,    0xff,   BATT_ADC,  EPD_42_4CLR,
+  "trmnl_frame",   0,    0,     0,   0,    0,   4,    0xff, 0xff, 0,     0xff, 0xff,    0xff,   BATT_NONE, EPD_315_6CLR,
   NULL,            0,    0,     0,   0,    0,   0,    0,    0,    0,     0,    0,       0,      0,         0,
 }; // device_list
 // clang-format on
@@ -66,7 +69,7 @@ const TRMNL_DEVICE device_list[] =
 // TRMNL SPI ePaper panel types list. The list order is fixed and based on enumerated values
 // N.B. ALWAYS ADD NEW PANELS TO THE END OF THE LIST
 // clang-format off
-const DISPLAY_PROFILE dpList[16][3] = { // 1-bit and 2-bit display types for each profile
+const DISPLAY_PROFILE dpList[17][3] = { // 1-bit and 2-bit display types for each profile
     {{EP75_800x480, EP75_800x480_4GRAY}, {EP75_800x480_GEN2, EP75_800x480_4GRAY_GEN2}, {EP75_800x480, EP75_800x480_4GRAY_V2}},
     {{EP426_800x480, EP426_800x480_4GRAY}, {EP426_800x480, EP426_800x480_4GRAY}, {EP426_800x480, EP426_800x480_4GRAY}},
     {{EP426B_800x480, EP426B_800x480_4GRAY}, {EP426B_800x480, EP426B_800x480_4GRAY}, {EP426B_800x480, EP426B_800x480_4GRAY}},
@@ -80,9 +83,10 @@ const DISPLAY_PROFILE dpList[16][3] = { // 1-bit and 2-bit display types for eac
     {{EPD_M5_PAPER_COLOR, EPD_M5_PAPER_COLOR},{EPD_M5_PAPER_COLOR, EPD_M5_PAPER_COLOR},{EPD_M5_PAPER_COLOR, EPD_M5_PAPER_COLOR}},
     {{EPD_SEEED_E1004, EPD_SEEED_E1004},{EPD_SEEED_E1004, EPD_SEEED_E1004},{EPD_SEEED_E1004, EPD_SEEED_E1004}},
     {{EP368_792x528, EP368_792x528_4GRAY}, {EP368_792x528, EP368_792x528_4GRAY}, {EP368_792x528, EP368_792x528_4GRAY}},
-    {{EP42C_400x300, EP42C_400x300},{EP42C_400x300, EP42C_400x300},{EP42C_400x300, EP42C_400x300}},
+    {{EP42C_400x300, EP42C_400x300_4GRAY},{EP42C_400x300, EP42C_400x300_4GRAY},{EP42C_400x300, EP42C_400x300_4GRAY}},
     {{EP42YR_400x300, EP42YR_400x300}, {EP42YR_400x300, EP42YR_400x300}, {EP42YR_400x300, EP42YR_400x300}},
     {{EP397C_800x480, EP397C_800x480_4GRAY}, {EP397C_800x480, EP397C_800x480_4GRAY}, {EP397C_800x480, EP397C_800x480_4GRAY}},
+    {{EP_PANEL_UNDEFINED, EP_PANEL_UNDEFINED}, {EP_PANEL_UNDEFINED, EP_PANEL_UNDEFINED}, {EP_PANEL_UNDEFINED, EP_PANEL_UNDEFINED}}, // Placeholder for Frame panel
 };
 // clang-format on
 #endif // !PARALLEL_EPD

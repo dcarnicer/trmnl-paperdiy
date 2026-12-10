@@ -7,6 +7,9 @@
 #include <display.h>
 #include <epd_panel_rev.h>
 #include <globals.h>
+#ifdef BOARD_TRMNL_X
+#include <iqs323_task.h>
+#endif
 #include <power.h>
 #include <wifi_network.h>
 
@@ -80,6 +83,7 @@ ApiDisplayInputs createApiHeaders() {
   inputs.imageCached = bUsedCachedImage;
   inputs.prevWakeTime = iPrevWakeTime;
   inputs.resetReason = resetReasonName(esp_reset_reason());
+  if (last_panel_power_on_ms) inputs.diagnostics = "panel_power_ms=" + String(last_panel_power_on_ms);
   inputs.usbStatus = power().usbStatus();
   inputs.chargingStatus = power().chargingStatus();
 
@@ -96,6 +100,11 @@ ApiDisplayInputs createApiHeaders() {
   inputs.gaugeHealth = battery().readGaugeHealth();
   inputs.gaugeCapacityRemain = battery().readGaugeCapacityRemain();
   inputs.gaugeCapacityFull = battery().readGaugeCapacityFull();
+  String touch_diagnostics = iqs323_task_read_diagnostics();
+  if (touch_diagnostics.length() > 0) {
+    if (inputs.diagnostics.length() > 0) inputs.diagnostics += ", ";
+    inputs.diagnostics += touch_diagnostics;
+  }
 #endif // BOARD_TRMNL_X
 
   return inputs;

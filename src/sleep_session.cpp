@@ -1,6 +1,7 @@
 #include <Arduino.h>
 #include <ArduinoLog.h>
 #include <WiFi.h>
+#include <Wire.h>
 #include <app_logger.h>
 #include <bl.h>
 #include <board_config.h>
@@ -36,6 +37,7 @@
 #include "esp_rtc_time.h"
 #include "rtc_wake_stub_trmnl_x.h"
 #endif
+void frameDeepSleep(uint32_t time_to_sleep);
 
 #define AWAKE_TIME_LIMIT_MS (20 * 60 * 1000) // longer than the 15 minute Wi-Fi portal
 
@@ -80,6 +82,15 @@ static void enterSleep(bool keep_timer) {
   WiFi.mode(WIFI_OFF);
 #endif
 
+#ifdef WAVESHARE_PHOTOPAINTER
+  Wire.begin(47, 48);
+  Wire.beginTransmission(0x34); // AXP2101
+  Wire.write(0x90); // LDOS ON/OFF control
+  Wire.write(0); // all LDOs off
+  Wire.write(0);
+  Wire.endTransmission();
+#endif // WAVESHARE_PHOTOPAINTER
+
 #if BOARD_TRMNL_X
   Log_info("Preparing IQS323 for sleep via task...");
 
@@ -117,6 +128,10 @@ static void enterSleep(bool keep_timer) {
 #ifdef BOARD_TRMNL_X_PAPERDIY
   if (pm1_power_off) paperdiy::powerOffFor(time_to_sleep); // returns only if the PM1 kept the power on
 #endif
+#ifdef BOARD_TRMNL_FRAME
+  frameDeepSleep(time_to_sleep);
+#endif
+
   esp_sleep_enable_timer_wakeup(sleep_us);
   // Configure GPIO pin for wakeup
 #if CONFIG_IDF_TARGET_ESP32

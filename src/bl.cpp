@@ -12,8 +12,11 @@
 #include <trmnl_log.h>
 #include <wake_init.h>
 #include <wifi_session.h>
+void frameInit(void);
 
 #ifdef BOARD_TRMNL_X
+#include <WifiCaptive.h>
+#include <panel_power_check.h>
 #include <touchbar_actions.h>
 #endif
 
@@ -37,6 +40,9 @@ static void showScreen(bool should_show_error_now) {
  */
 void bl_init(void) {
   uint32_t init_time = bootEarly();
+#ifdef BOARD_TRMNL_FRAME
+  frameInit();
+#endif // BOARD_TRMNL_FRAME
   wifiSessionInit();
   initPeripherals();
   WakeContext wake = readWakeContext();
@@ -44,6 +50,15 @@ void bl_init(void) {
   startBoardHardware(wake, init_time);
   if (wake.reason != ESP_SLEEP_WAKEUP_TIMER) showWakeLogo();
   logVersions();
+#ifdef BOARD_TRMNL_X
+  // Warehouse and returns: power on or reset the X near this network (by default the OG QA's
+  // network). Not after a software restart, such as the one after every update.
+  if (esp_reset_reason() == ESP_RST_POWERON && findNetwork(QA_NETWORK_SSID)) {
+    checkPanelPower();
+    display_sleep();
+    goToSleep();
+  }
+#endif
 
   wifiSessionConnect(wake.showErrorsNow);
   updateTimeSinceSleep();

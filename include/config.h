@@ -4,7 +4,7 @@
 
 #define FW_MAJOR_VERSION 1
 #define FW_MINOR_VERSION 8
-#define FW_PATCH_VERSION 20
+#define FW_PATCH_VERSION 22
 
 // Helper macros for stringification
 #define STRINGIFY(x)     #x
@@ -29,6 +29,7 @@
 #define PREFERENCES_FRIENDLY_ID_DEFAULT      ""
 #define PREFERENCES_HOSTNAME                 "hostname"
 #define PREFERENCES_TEMP_PROFILE             "temp_profile"
+#define PREFERENCES_MISSING_CLOCK_FIX        "clock_fix"
 #define PREFERENCES_LOG_KEY                  "log_"
 #define PREFERENCES_LOG_BUFFER_HEAD_KEY      "log_head"
 #define PREFERENCES_LOG_ID_KEY               "log_id"
@@ -138,7 +139,7 @@
 
 // Battery measurement types
 // BATT_NONE = use fake voltage
-enum { BATT_NONE = 0, BATT_ADC, BATT_BQ27220, BATT_BQ27427, BATT_AXP2101, BATT_M5PM1 };
+enum { BATT_NONE = 0, BATT_ADC, BATT_BQ27220, BATT_BQ27427, BATT_AXP2101, BATT_BQ27426, BATT_M5PM1 };
 
 // Model name sent in the Model header; a board can report the server model of a
 // compatible device while keeping its own entry in the device list
@@ -200,6 +201,7 @@ enum {
   EPD_42C,
   EPD_42_4CLR,
   EPD_397C,
+  EPD_315_6CLR,
 };
 
 /**

@@ -39,6 +39,8 @@ enum MSG {
   WIFI_RETRY_LIMIT,
   CAPTIVE_WIFI_TIMEOUT,
   IMAGE_DOWNLOAD_FAILED,
+  PANEL_POWER_CHECKING,
+  PANEL_POWER_RESULT,
   BATTERY_EMPTY,
 };
 
@@ -54,6 +56,13 @@ typedef struct theBrand {
  * @return none
  */
 void display_init(void);
+
+#ifdef BOARD_TRMNL_X
+/**
+ * @brief Sets how long FastEPD waits for panel power good; 0 = the firmware default (60 s)
+ */
+void display_set_power_good_timeout_ms(uint32_t ms);
+#endif
 
 /**
  * @brief Function to reset the display
