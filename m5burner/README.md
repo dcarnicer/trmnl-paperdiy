@@ -29,6 +29,14 @@ build: it logs the API key over serial.
 
 With your own M5Stack account, either:
 
+0. **Web, for a new version** (used for 1.8.22-2):
+   <https://burner.m5stack.com/developer> → *TRMNL for PaperDIY (community
+   port)* → *New version*: version (`1.8.22-2`, no `v`), project link, a short
+   version description (changes since the last published version), the
+   release's `trmnl-paperdiy-latest.bin`, visibility Public and the cover,
+   chosen explicitly as `m5burner/cover.png`. Name, categories, device and the
+   general description come from the entry. A new version stays *Pending*
+   until M5Stack reviews it.
 1. **M5Burner desktop app**: `USER CUSTOM` → `Publish`, with name, version,
    description, device `M5Stack PaperDIY`, GitHub URL, the `.bin` and a cover.
 2. **M5Stack-Firmware PR**: add this repository to `firmware-repo.list` in a
@@ -41,4 +49,7 @@ data. Upload the CI-built `trmnl-paperdiy-latest.bin` from the GitHub release,
 never a local build.
 
 Published 2026-11-17 as "TRMNL for PaperDIY (community port)" 1.8.20-1,
-categories IoT & Automation and Display & Art, public (pending M5Stack review).
+categories IoT & Automation and Display & Art, public. Last version published
+in the catalog: 1.8.20-6 (2026-11-26). 1.8.22-2 was submitted from the web on
+2026-12-10 and is *Pending* until M5Stack reviews it. Before uploading, update
+the firmware version in `cover.html`'s footer and render the cover again.
