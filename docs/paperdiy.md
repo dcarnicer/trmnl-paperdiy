@@ -3,7 +3,7 @@
 Port comunitario del firmware de TRMNL para la **M5Stack PaperDIY** (K159:
 ESP32-S3-WROOM-1-N16R8 y panel ED047TC1 de 4,7", 960×540, 16 grises). Parte
 del entorno `TRMNL_X_PAPERS3`: la PaperDIY conecta el panel con los mismos
-pines que la PaperS3, así que FastEPD lo maneja con `BB_PANEL_M5PAPERS3`. Lo
+pines que la PaperS3 (salvo OE, ver abajo), así que FastEPD lo maneja con `BB_PANEL_M5PAPERS3`. Lo
 que cambia es el PMIC M5PM1.
 
 ## Qué cambia respecto a la PaperS3
@@ -18,6 +18,12 @@ que cambia es el PMIC M5PM1.
 | Sueño | Deep sleep del ESP32 | Con batería, apagado completo por el PM1 y encendido con su temporizador; con USB, deep sleep |
 | OTA | El servidor la ofrece | Desde las releases de GitHub del port, solo sin Launcher; la del servidor se ignora |
 | Modelo enviado | `m5_papers3` | `Model: m5_papers3` (`API_DEVICE_MODEL`) y `Model-Id: m5_paper_s3` (`API_DEVICE_MODEL_ID`); en la lista interna es `m5_paperdiy` |
+
+La única diferencia en el bus del panel es OE: en la PaperDIY el XOE del panel
+va al raíl `EPD_PWR` (el GPIO2 del PM1) y G45, que en la PaperS3 es OE, es
+`MCLK` del conector FPC-I2S (pin 10). FastEPD sigue moviendo G45 en cada
+encendido del panel; al panel no le afecta, pero G45 no está libre para un
+accesorio en el FPC-I2S. M5GFX 0.3.1 dejó de usarlo (M5GFX #447).
 
 La OTA del servidor se ignora (`DISABLE_FIRMWARE_UPDATE`): al ver el modelo
 de la PaperS3, mandaría el firmware de la PaperS3. En su lugar el firmware se
@@ -287,7 +293,9 @@ Qué merece la pena mirar:
 - **PNGdec / JPEGDEC**: correcciones de decodificación y seguridad.
 - **pioarduino**: cambiar de plataforma altera el `sdkconfig` y el margen de
   Launcher; no se sube sin probar.
-- **M5GFX / M5Unified**: este port no las usa; el panel va por FastEPD.
+- **M5GFX / M5Unified**: este port no las usa; el panel va por FastEPD. Sus
+  notas de release sobre la PaperDIY sirven para cotejar pines y registros
+  del PM1.
 
 El procedimiento completo (qué probar, cuándo subir `PAPERDIY_PORT_REVISION` y
 cuándo publicar) está en `AGENTS.md`. Tras cualquier cambio que toque panel,
