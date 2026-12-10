@@ -6,7 +6,9 @@
 # core per pinned platform release under ~/.platformio-cores (see
 # scripts/pio_core_dir.py), chosen from the platform of $(ENV) and shared by
 # every clone and worktree, so a toolchain is downloaded once per release.
-# Environments with custom_sdkconfig would keep ./.platformio-core.
+# Environments with custom_sdkconfig would keep ./.platformio-core. Builds
+# write inside the core, so the targets that build go through
+# scripts/pio_lock.py: a second build on the same core waits for the first.
 PIO       ?= $(if $(wildcard $(CURDIR)/.platformio-venv/bin/pio),$(CURDIR)/.platformio-venv/bin/pio,pio)
 PYTHON    ?= python3.14
 ENV       ?= TRMNL_X_PAPERDIY
@@ -17,7 +19,8 @@ PIO_CORE   = $(or $(strip $(CORE_DIR)),$(error Cannot choose the PlatformIO core
 VENV      ?= $(CURDIR)/.platformio-venv
 PORT      ?=
 
-PIO_RUN = PLATFORMIO_CORE_DIR="$(PIO_CORE)" $(PIO) run -e $(ENV)
+PIO_LOCK = PLATFORMIO_CORE_DIR="$(PIO_CORE)" python3 "$(CURDIR)/scripts/pio_lock.py"
+PIO_RUN = $(PIO_LOCK) $(PIO) run -e $(ENV)
 PORT_ARG = $(if $(PORT),--port "$(PORT)",)
 
 .PHONY: venv build test check-updates flash-app flash-dev remote smoke factory monitor clean core-dir
@@ -33,7 +36,7 @@ build:
 	$(PIO_RUN)
 
 test:
-	PLATFORMIO_CORE_DIR="$(PIO_CORE)" $(PIO) test -e native
+	$(PIO_LOCK) $(PIO) test -e native
 	python3 -m unittest discover -s scripts/tests
 
 # Read-only report of upstream, M5Stack, bitbank2 and PlatformIO updates.

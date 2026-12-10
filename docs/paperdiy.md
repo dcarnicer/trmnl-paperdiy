@@ -148,16 +148,22 @@ Usa un core de PlatformIO aparte, uno por versión de plataforma en
 `scripts/pio_core_dir.py` según la plataforma de `ENV`), para que otro proyecto
 que comparta `~/.platformio` no cambie la versión del toolchain o del
 framework. Lo comparten todos los clones y worktrees; la primera vez descarga
-unos 5 GB. Hace falta `python3`. Un `.platformio-core/` que hayan dejado builds
-anteriores ya no se usa y se puede borrar; tras subir la versión de la
-plataforma, borra también el core viejo de `~/.platformio-cores`. Hace falta
-PlatformIO Core 6.1.19: la 6.2.0 trae SCons 4.11.1 y pioarduino espera 4.8.1,
-así que el enlazado falla con `No module named 'SCons.Tool.FortranCommon'`.
+unos 5 GB. Como un build escribe dentro del core (pioarduino parchea y
+restaura `pioarduino-build.py` por el `lib_ignore`, y la primera vez instala
+los paquetes), `make build`, `make test` y `make clean` pasan por
+`scripts/pio_lock.py`: un segundo build sobre el mismo core espera al primero
+y dice quién lo tiene. `make monitor` no lo toma. Hace falta `python3`. Un
+`.platformio-core/` que hayan dejado builds anteriores ya no se usa y se puede
+borrar; tras subir la versión de la plataforma, borra también el core viejo de
+`~/.platformio-cores`. Hace falta PlatformIO Core 6.1.19: la 6.2.0 trae SCons
+4.11.1 y pioarduino espera 4.8.1, así que el enlazado falla con
+`No module named 'SCons.Tool.FortranCommon'`.
 `make venv` crea el entorno con 6.1.19; usa `PYTHON=python3.13` si no tienes
 `python3.14`. Equivale a:
 
 ```bash
-core="$(make -s core-dir)" && PLATFORMIO_CORE_DIR="$core" .platformio-venv/bin/pio run -e TRMNL_X_PAPERDIY
+core="$(make -s core-dir)" && PLATFORMIO_CORE_DIR="$core" \
+  python3 scripts/pio_lock.py .platformio-venv/bin/pio run -e TRMNL_X_PAPERDIY
 ```
 
 Genera `.pio/build/TRMNL_X_PAPERDIY/trmnl-paperdiy-factory.bin`: bootloader,

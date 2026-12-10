@@ -82,5 +82,8 @@ SCons 4.11.1 and breaks pioarduino's 4.8.1 package with
 `make` builds with the PlatformIO core for the platform of `ENV`, one per
 platform release under `~/.platformio-cores` and shared by every clone and
 worktree (`scripts/pio_core_dir.py` picks it; `make -s core-dir` prints it).
+Builds write inside that core, so `make build`, `make test` and `make clean`
+hold a lock on it (`scripts/pio_lock.py`); run manual `pio` commands through
+the same script.
 
 Do not commit `.platformio-core/`, `.platformio-venv/`, `.pio/` or `dist/`.
