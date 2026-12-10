@@ -459,6 +459,22 @@ FastEPD `da4fa86`):
 - [x] Build de release grabado solo como app en `app0` (hash verificado) y
       release `paperdiy-v1.8.20-6` publicada.
 
+Probado el 10/12/2026 en hardware real (revisión 2 de 1.8.22: upstream
+`3ab8ecf` y FastEPD `da4fa86`), en una PaperDIY nueva:
+
+- [x] Instalación desde cero: flash completo borrado y
+      `trmnl-paperdiy-factory.bin` en `0x0`. Portal Wi-Fi, red guardada y,
+      con la URL de LaraPaper y Auto-Join, `/api/setup` da API key y
+      friendly ID (modelo M5PaperS3).
+- [x] `make smoke --errors` con el `_dev`: 37/37 (run `20261210-234205`).
+      Degradado por botón y temporizador, `HTTPS_SUCCESS`, sin errores de
+      FastEPD ni cuelgues, y el framebuffer igual byte a byte al PNG de 4 bpp;
+      la imagen basura da error y el siguiente despertar se recupera. URL del
+      servidor restaurada.
+- [x] Panel a ojo.
+- [x] Build de release 1.8.22-2 grabado solo como app en `app0` (hash
+      verificado): arranca y se duerme (5,5 s con el USB activo).
+
 Pendiente:
 
 - [x] `Percent-Charged` con USB (carga terminada: 100 %) y detección de
