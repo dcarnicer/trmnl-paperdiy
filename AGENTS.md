@@ -94,6 +94,14 @@ Do not commit `.platformio-core/`, `.platformio-venv/`, `.pio/` or `dist/`.
 
 - When creating a pull request, write its description from `.github/pull_request_template.md`:
   keep its sections, fill each one in, and check only the testing items that were actually done.
+- Assign the PR to the milestone of the next upcoming version (the lowest open `v*` milestone;
+  `gh api repos/{owner}/{repo}/milestones` lists them).
+- Add at least one device label for each affected device (`TRMNL OG`, `TRMNL OG Gen2`,
+  `TRMNL BWRY`, `TRMNL X`, `TRMNL Frame`; `BYOD` for any non-TRMNL device), and at least one
+  label describing the change, most commonly `bug` or `enhancement` (others: `performance`,
+  `refactor`, `tooling`, `documentation`, `dependencies`, `new device`).
+- The milestone and label rules are for pull requests to `usetrmnl/trmnl-firmware`; this fork
+  (`dcarnicer/trmnl-paperdiy`) has no milestones or device labels.
 
 ## Building with PlatformIO
 
