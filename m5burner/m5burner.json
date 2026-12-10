@@ -9,6 +9,6 @@
     "device": ["M5Stack PaperDIY"],
     "default_baud": 921600
   },
-  "version": "1.8.20-1",
+  "version": "1.8.22-2",
   "framework": "Arduino"
 }
