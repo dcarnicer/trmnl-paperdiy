@@ -50,6 +50,6 @@ never a local build.
 
 Published 2026-11-17 as "TRMNL for PaperDIY (community port)" 1.8.20-1,
 categories IoT & Automation and Display & Art, public. Last version published
-in the catalog: 1.8.20-6 (2026-11-26). 1.8.22-2 was submitted from the web on
-2026-12-10 and is *Pending* until M5Stack reviews it. Before uploading, update
+in the catalog: 1.8.22-2 (2026-12-10). 1.8.23-3 was submitted from the web on
+2026-12-17 and is *Pending* until M5Stack reviews it. Before uploading, update
 the firmware version in `cover.html`'s footer and render the cover again.
