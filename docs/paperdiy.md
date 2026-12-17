@@ -475,6 +475,18 @@ Probado el 10/12/2026 en hardware real (revisión 2 de 1.8.22: upstream
 - [x] Build de release 1.8.22-2 grabado solo como app en `app0` (hash
       verificado): arranca y se duerme (5,5 s con el USB activo).
 
+Probado el 17/12/2026 en hardware real (revisión 3 de 1.8.23: upstream
+`ed73246` y FastEPD `d0abaf07`):
+
+- [x] `make smoke --errors` con el `_dev`: 37/37 (run `20261217-110402`).
+      Degradado por botón y temporizador, `HTTPS_SUCCESS`, sin errores de
+      FastEPD ni cuelgues, y el framebuffer igual byte a byte al PNG de 4 bpp;
+      la imagen basura da error y el siguiente despertar se recupera. URL del
+      servidor restaurada.
+- [x] Panel a ojo: 16 grises por mitad y negro profundo arriba a la izquierda.
+- [x] Build de release 1.8.23-3 grabado solo como app en `app0` (hash
+      verificado).
+
 Pendiente:
 
 - [x] `Percent-Charged` con USB (carga terminada: 100 %) y detección de
