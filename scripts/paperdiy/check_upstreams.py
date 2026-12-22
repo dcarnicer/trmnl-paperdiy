@@ -155,7 +155,7 @@ def upstream_report() -> None:
         print(f"HEAD is {ahead} ahead, {behind} behind {UPSTREAM_BRANCH}")
         if behind != "0":
             pending = subprocess.check_output(
-                ["git", "log", "--oneline", "--no-decorate", "-10", f"HEAD..{UPSTREAM_BRANCH}"],
+                ["git", "log", "--oneline", "--no-decorate", f"HEAD..{UPSTREAM_BRANCH}"],
                 cwd=PROJECT_DIR, text=True,
             ).strip()
             print("pending upstream commits:")
