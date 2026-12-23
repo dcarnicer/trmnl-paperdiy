@@ -18,19 +18,19 @@ namespace paperdiy_remote {
 
     // Exact names; SERVER takes an argument and is parsed apart
     const Entry COMMANDS[] = {
-      {"PING", Command::Ping},
-      {"HOLD", Command::Hold},
-      {"STATUS", Command::Status},
-      {"SHOT", Command::Shot},
-      {"REFRESH", Command::Refresh},
-      {"WAKE:TIMER", Command::WakeTimer},
-      {"BUTTON:SHORT", Command::ButtonShort},
-      {"BUTTON:DOUBLE", Command::ButtonDouble},
-      {"BUTTON:LONG", Command::ButtonLong},
-      {"RESTART", Command::Restart},
-      {"FREE", Command::Free},
-      {"SLEEP", Command::Sleep},
-      {"HELP", Command::Help},
+        {"PING", Command::Ping},
+        {"HOLD", Command::Hold},
+        {"STATUS", Command::Status},
+        {"SHOT", Command::Shot},
+        {"REFRESH", Command::Refresh},
+        {"WAKE:TIMER", Command::WakeTimer},
+        {"BUTTON:SHORT", Command::ButtonShort},
+        {"BUTTON:DOUBLE", Command::ButtonDouble},
+        {"BUTTON:LONG", Command::ButtonLong},
+        {"RESTART", Command::Restart},
+        {"FREE", Command::Free},
+        {"SLEEP", Command::Sleep},
+        {"HELP", Command::Help},
     };
 
   } // namespace

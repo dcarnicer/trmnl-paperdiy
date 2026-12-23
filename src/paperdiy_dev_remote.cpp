@@ -219,8 +219,8 @@ namespace paperdiy_dev_remote {
         }
         preferences.putString(PREFERENCES_API_URL, url);
       }
-      Serial.println("REMOTE:OK SERVER old=" + quoted(current) + " new=" +
-                     quoted(preferences.getString(PREFERENCES_API_URL, "")));
+      Serial.println("REMOTE:OK SERVER old=" + quoted(current) +
+                     " new=" + quoted(preferences.getString(PREFERENCES_API_URL, "")));
     }
 
     [[noreturn]] void restartAs(Wake wake, int press, Command command) {
